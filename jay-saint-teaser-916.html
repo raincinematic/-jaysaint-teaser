@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Saint Teaser | 9:16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0A0910;
+  --night-deep:#050408;
+  --gold:#C9A24E;
+  --gold-bright:#E8C77E;
+  --rose:#B8637A;
+  --cream:#F0EAE0;
+  --cream-dim:rgba(240,234,224,.65);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--serif)}
+#stage{
+  position:absolute;top:50%;left:50%;
+  width:1080px;height:1920px;
+  transform-origin:center center;
+  background:
+    radial-gradient(ellipse 120% 55% at 50% 0%,rgba(184,99,122,.16),transparent 65%),
+    radial-gradient(ellipse 120% 55% at 50% 100%,rgba(201,162,78,.10),transparent 65%),
+    linear-gradient(180deg,var(--night-deep),var(--night) 40%,var(--night) 60%,var(--night-deep));
+  color:var(--cream);
+  overflow:hidden;
+}
+#stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:30;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:25;
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.65));
+}
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  padding:0 90px;
+  opacity:0;visibility:hidden;
+  transition:opacity .7s ease;
+  z-index:10;
+}
+.scene.on{opacity:1;visibility:visible}
+.scene.off{opacity:0;visibility:visible}
+
+.blur-in,.rise,.wipe-rule,.tighten{opacity:0}
+.on .blur-in{animation:blurIn 1s ease forwards}
+.on .rise{animation:rise .85s cubic-bezier(.22,1,.36,1) forwards}
+.on .tighten{animation:tighten 1.2s cubic-bezier(.22,1,.36,1) forwards}
+.on .wipe-rule{animation:wipe 1s ease forwards}
+@keyframes blurIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+@keyframes tighten{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1;letter-spacing:.14em;filter:blur(0)}}
+@keyframes wipe{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.d1{animation-delay:.1s!important}
+.d2{animation-delay:.4s!important}
+.d3{animation-delay:.7s!important}
+.d4{animation-delay:1.0s!important}
+.d5{animation-delay:1.3s!important}
+
+.kicker{
+  font-family:var(--sans);font-weight:500;
+  font-size:28px;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--gold);
+}
+.rule{
+  width:160px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform-origin:center;margin:38px auto;
+}
+.bg-vid,.bg-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+  filter:saturate(.92) contrast(1.08) brightness(.95);
+}
+.shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(5,4,8,.62),rgba(5,4,8,.28) 45%,rgba(5,4,8,.88));
+}
+.scene .fg{position:relative;z-index:2}
+
+/* Scene 1: hero */
+#s1 .name{
+  font-size:150px;font-weight:600;line-height:1.0;
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-top:40px;
+  text-shadow:0 0 90px rgba(201,162,78,.35);
+}
+#s1 .name em{font-style:normal;color:var(--gold-bright)}
+#s1 .tag{font-style:italic;font-size:46px;color:var(--cream-dim);margin-top:22px}
+#s1 .role{
+  font-family:var(--sans);font-weight:500;
+  font-size:28px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);
+  margin-top:34px;
+}
+
+/* Scene 2: stats */
+#s2 .stats{display:grid;grid-template-columns:1fr 1fr;gap:100px 70px;margin-top:60px}
+#s2 .num{font-size:130px;font-weight:600;color:var(--gold-bright);line-height:1}
+#s2 .lbl{font-size:26px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-top:14px;font-family:var(--sans)}
+
+/* Scene 3: album / tracklist */
+#s3 .head{font-size:88px;font-weight:600;font-style:italic;margin-top:30px}
+#s3 .subhead{font-family:var(--sans);font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-top:8px}
+#s3 .tracks{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+#s3 .track{
+  font-size:46px;font-style:italic;font-weight:500;
+  color:var(--cream);
+}
+#s3 .track em{font-style:normal;color:var(--gold-bright);font-family:var(--sans);font-size:26px;margin-right:18px}
+
+/* Scene 4: press */
+#s4 .qmark{font-size:200px;color:var(--gold);line-height:.5;height:90px}
+#s4 blockquote{font-size:64px;font-style:italic;font-weight:500;line-height:1.35;max-width:860px}
+#s4 cite{display:block;font-style:normal;font-size:30px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:56px;font-family:var(--sans)}
+
+/* Scene 5: end card */
+#s5 .see{font-size:38px;font-style:italic;color:var(--cream-dim)}
+#s5 .link{
+  font-size:40px;color:var(--gold-bright);letter-spacing:.03em;
+  margin-top:24px;border-bottom:2px solid rgba(201,162,78,.5);
+  padding-bottom:8px;display:inline-block;
+}
+#s5 .rms{margin-top:110px;font-size:58px;font-weight:600;letter-spacing:.05em}
+#s5 .rms em{font-style:italic;color:var(--gold-bright);font-weight:500}
+#s5 .rms-tag{font-style:italic;font-size:34px;color:var(--cream-dim);margin-top:20px}
+#s5 .cta{
+  margin-top:60px;
+  font-family:var(--sans);font-weight:500;
+  font-size:28px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--night-deep);background:var(--gold-bright);
+  padding:24px 56px;
+}
+
+#hint{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);
+  font-size:13px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(240,234,224,.35);z-index:50;cursor:pointer;user-select:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .on .blur-in,.on .rise,.on .tighten,.on .wipe-rule{animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- Scene 1: Hero on the jaysaint-hero footage ~3.6s -->
+  <section class="scene" id="s1">
+    <video class="bg-vid" src="https://raincinematic.github.io/jaysaint-demo/jaysaint-hero.mp4" autoplay muted loop playsinline></video>
+    <div class="shade"></div>
+    <p class="kicker blur-in fg">Rain Management Solutions Presents</p>
+    <h1 class="name tighten d1 fg">Jay <em>Saint</em></h1>
+    <p class="tag blur-in d2 fg">Music For The Moments You Never Forget.</p>
+    <p class="role rise d3 fg">R&amp;B Artist · Miami, FL</p>
+  </section>
+
+  <!-- Scene 2: Stats ~4s -->
+  <section class="scene" id="s2">
+    <p class="kicker blur-in">The Numbers</p>
+    <div class="stats">
+      <div class="rise d1"><p class="num" data-count="2.4" data-suffix="M">0</p><p class="lbl">Total Streams</p></div>
+      <div class="rise d2"><p class="num" data-count="350" data-suffix="K">0</p><p class="lbl">Monthly Listeners</p></div>
+      <div class="rise d3"><p class="num" data-count="120" data-suffix="K">0</p><p class="lbl">Followers</p></div>
+      <div class="rise d4"><p class="num" data-count="15">0</p><p class="lbl">Cities Reached</p></div>
+    </div>
+  </section>
+
+  <!-- Scene 3: Album / tracklist ~5.2s -->
+  <section class="scene" id="s3">
+    <p class="kicker blur-in">Latest Release · May 2026</p>
+    <h2 class="head rise d1">After Midnight</h2>
+    <p class="subhead rise d1">5 Tracks</p>
+    <div class="tracks">
+      <p class="track rise d2"><em>01</em>After Midnight</p>
+      <p class="track rise d3"><em>02</em>Runaway Love</p>
+      <p class="track rise d4"><em>04</em>South Beach Rain</p>
+      <p class="track rise d5"><em>05</em>3AM</p>
+    </div>
+  </section>
+
+  <!-- Scene 4: Press quote ~4.4s -->
+  <section class="scene" id="s4">
+    <p class="qmark blur-in">"</p>
+    <blockquote class="blur-in d2">After Midnight is the kind of debut that makes you wonder where Jay Saint has been all your life.</blockquote>
+    <cite class="rise d4">Miami New Times</cite>
+  </section>
+
+  <!-- Scene 5: End card ~5.4s -->
+  <section class="scene" id="s5">
+    <p class="see blur-in">See the full experience</p>
+    <p class="link rise d1">raincinematic.github.io/jaysaint-demo</p>
+    <p class="rms tighten d2">Rain Management <em>Solutions</em></p>
+    <p class="rms-tag blur-in d3">Cinematic Brand Experiences. Lasting Impressions.</p>
+    <p class="cta rise d4">Get Yours Today</p>
+  </section>
+
+</div>
+
+<p id="hint">Tap to replay</p>
+
+<script>
+function fit(){
+  const s = Math.min(innerWidth/1080, innerHeight/1920);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+const timeline = [
+  {id:'s1', dur:3600},
+  {id:'s2', dur:4000},
+  {id:'s3', dur:5200},
+  {id:'s4', dur:4400},
+  {id:'s5', dur:5400},
+];
+let timer = null;
+
+function resetAnimations(el){
+  el.querySelectorAll('.blur-in,.rise,.tighten,.wipe-rule').forEach(n=>{
+    n.style.animation = 'none';
+    void n.offsetWidth;
+    n.style.animation = '';
+  });
+}
+
+function countUp(scene){
+  scene.querySelectorAll('.num').forEach(n=>{
+    const target = parseFloat(n.dataset.count);
+    const suffix = n.dataset.suffix || '';
+    const decimals = n.dataset.count.includes('.') ? 1 : 0;
+    const start = performance.now(), dur = 1500;
+    function step(t){
+      const p = Math.min((t-start)/dur, 1);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = (eased*target).toFixed(decimals);
+      n.textContent = val + (p===1 ? suffix : (suffix ? '' : ''));
+      if(p===1) n.textContent = target.toFixed(decimals) + suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function play(i=0){
+  clearTimeout(timer);
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on','off'));
+  const {id, dur} = timeline[i];
+  const scene = document.getElementById(id);
+  resetAnimations(scene);
+  scene.classList.add('on');
+  if(id==='s1'){
+    const v = scene.querySelector('video');
+    if(v){ v.currentTime = 0; v.play().catch(()=>{}); }
+  }
+  if(id==='s2') setTimeout(()=>countUp(scene), 350);
+  timer = setTimeout(()=>{
+    scene.classList.remove('on');
+    scene.classList.add('off');
+    const next = (i+1) % timeline.length;
+    setTimeout(()=>play(next), 700);
+  }, dur);
+}
+
+document.getElementById('hint').addEventListener('click', ()=>play(0));
+document.getElementById('stage').addEventListener('click', ()=>play(0));
+play(0);
+</script>
+
+</body>
+</html>
